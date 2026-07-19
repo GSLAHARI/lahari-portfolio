@@ -58,27 +58,89 @@
     #cur-dot.hovering  { width: 14px; height: 14px; opacity: .5; background: var(--accent2); }
     #cur-ring.hovering { width: 62px; height: 62px; border-color: rgba(167,139,250,.6); }
 
-    /* ─── RESUME BUTTON ─── */
-    .btn-resume {
-      position: relative;
-      border: 1px dashed var(--border); color: var(--text-muted);
-      background: transparent; opacity: .6;
-      cursor: not-allowed !important;
+    /* ─── TOUCH DEVICES: native cursor ─── */
+    @media (hover: none), (pointer: coarse) {
+      * { cursor: auto !important; }
+      #cur-dot, #cur-ring { display: none; }
     }
-    .btn-resume:hover { opacity: .85; border-color: var(--accent2); color: var(--accent2); transform: none; }
-    .btn-resume .tooltip {
-      visibility: hidden; opacity: 0;
-      position: absolute; bottom: 115%; left: 50%; transform: translateX(-50%);
-      background: var(--bg-card2); border: 1px solid var(--border);
-      color: var(--text-muted); font-size: .73rem; font-weight: 500;
-      padding: .35rem .75rem; border-radius: 6px; white-space: nowrap;
-      transition: opacity .2s, visibility .2s;
+
+    /* ─── SCROLL PROGRESS BAR ─── */
+    #progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 1001;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
     }
-    .btn-resume .tooltip::after {
-      content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
-      border: 5px solid transparent; border-top-color: var(--border);
+
+    /* ─── OPEN TO WORK BADGE ─── */
+    .badge-open {
+      display: inline-flex; align-items: center; gap: .45rem;
+      font-size: .72rem; font-weight: 600; letter-spacing: 1px;
+      padding: .25rem .8rem; border-radius: 20px;
+      color: #4ade80; background: rgba(74,222,128,.08);
+      border: 1px solid rgba(74,222,128,.25);
+      text-transform: uppercase;
     }
-    .btn-resume:hover .tooltip { visibility: visible; opacity: 1; }
+    .badge-open::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%;
+      background: #4ade80; animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(74,222,128,.5); }
+      50% { box-shadow: 0 0 0 6px rgba(74,222,128,0); }
+    }
+
+    /* ─── TERMINAL CARD ─── */
+    .terminal {
+      margin-top: 2.5rem; max-width: 560px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+      font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+      font-size: .82rem; line-height: 1.7;
+      box-shadow: 0 12px 40px rgba(0,0,0,.35);
+    }
+    .terminal-bar {
+      display: flex; align-items: center; gap: .45rem;
+      padding: .6rem .9rem; background: var(--bg-card2);
+      border-bottom: 1px solid var(--border);
+    }
+    .terminal-bar span { width: 11px; height: 11px; border-radius: 50%; }
+    .terminal-bar span:nth-child(1) { background: #ff5f57; }
+    .terminal-bar span:nth-child(2) { background: #febc2e; }
+    .terminal-bar span:nth-child(3) { background: #28c840; }
+    .terminal-bar em { font-style: normal; color: var(--text-muted); font-size: .72rem; margin-left: .5rem; }
+    .terminal-body { padding: 1rem 1.2rem; color: var(--text-muted); overflow-x: auto; }
+    .terminal-body .tp { color: var(--accent); }
+    .terminal-body .tk { color: var(--accent2); }
+    .terminal-body .ts { color: #86efac; }
+
+    /* ─── BACK TO TOP ─── */
+    #to-top {
+      position: fixed; right: 22px; bottom: 22px; z-index: 900;
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--bg-card2);
+      color: var(--accent); font-size: 1.1rem; cursor: pointer;
+      opacity: 0; visibility: hidden; transform: translateY(8px);
+      transition: opacity .3s, transform .3s, visibility .3s, border-color .3s;
+    }
+    #to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    #to-top:hover { border-color: var(--accent); }
+
+    /* ─── COPY EMAIL ─── */
+    #copy-email {
+      margin-left: .6rem; padding: .2rem .7rem; border-radius: 20px;
+      font-size: .72rem; font-weight: 600; cursor: pointer;
+      background: transparent; border: 1px solid var(--border); color: var(--text-muted);
+      transition: color .2s, border-color .2s;
+    }
+    #copy-email:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* ─── GITHUB CONTRIBUTION CHART ─── */
+    .gh-chart { margin-top: 3rem; text-align: center; }
+    .gh-chart img {
+      width: 100%; max-width: 780px;
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 1rem; background: var(--bg-card2);
+    }
+    .gh-chart p { font-size: .8rem; color: var(--text-muted); margin-top: .6rem; }
 
     /* ─── NAVBAR RESUME PILL ─── */
     .nav-resume {
@@ -573,6 +635,9 @@
 <div id="cur-dot"></div>
 <div id="cur-ring"></div>
 
+<div id="progress"></div>
+<button id="to-top" aria-label="Back to top">↑</button>
+
 <!-- ═══════════════════════════════════════
      NAVBAR
 ═══════════════════════════════════════ -->
@@ -587,7 +652,7 @@
     <li><a href="#education">Education</a></li>
     <li><a href="#contact">Contact</a></li>
     <li>
-      <a href="GS_Lahari.pdf" target="_blank" rel="noopener" class="nav-resume">
+      <a href="GS_Lahari.pdf" download="GS_Lahari_Resume.pdf" class="nav-resume">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
         Resume
       </a>
@@ -615,7 +680,7 @@
   <div class="hero-bg"></div>
   <canvas id="particles"></canvas>
   <div class="hero-content">
-    <div class="hero-greeting">Hello, I'm</div>
+    <div class="hero-greeting">Hello, I'm <span class="badge-open">Open to Work</span></div>
     <h1 class="hero-name">G S Lahari</h1>
     <div class="hero-title">IT Analyst &nbsp;|&nbsp; Agentic AI &nbsp;|&nbsp; SAP EWM &nbsp;|&nbsp; Logistics Automation</div>
     <p class="hero-tagline" id="typewriter-text" data-text="IT Analyst at Caterpillar Inc. — automating logistics with Agentic AI &amp; Power Automate across SAP/EWM."></p>
@@ -632,10 +697,22 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
         View Work
       </a>
-      <a href="GS_Lahari.pdf" target="_blank" rel="noopener" class="btn btn-outline">
+      <a href="GS_Lahari.pdf" download="GS_Lahari_Resume.pdf" class="btn btn-outline">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         Resume
       </a>
+    </div>
+    <div class="terminal">
+      <div class="terminal-bar"><span></span><span></span><span></span><em>lahari@caterpillar — zsh</em></div>
+      <div class="terminal-body">
+        <div><span class="tp">$</span> whoami --verbose</div>
+        <div>{</div>
+        <div>&nbsp;&nbsp;<span class="tk">role</span>: <span class="ts">"IT Analyst · Agentic AI · SAP EWM"</span>,</div>
+        <div>&nbsp;&nbsp;<span class="tk">ships</span>: [<span class="ts">"Copilot agents"</span>, <span class="ts">"Power Automate"</span>, <span class="ts">"RAG systems"</span>],</div>
+        <div>&nbsp;&nbsp;<span class="tk">stack</span>: [<span class="ts">"Python"</span>, <span class="ts">"SQL"</span>, <span class="ts">"Snowflake"</span>, <span class="ts">"FastAPI"</span>],</div>
+        <div>&nbsp;&nbsp;<span class="tk">status</span>: <span class="ts">"open to AI / Data / Automation roles"</span></div>
+        <div>}</div>
+      </div>
     </div>
   </div>
 </section>
@@ -826,6 +903,11 @@
     </div>
 
   </div>
+
+  <div class="gh-chart reveal">
+    <img src="https://ghchart.rshah.org/f472b6/GSLAHARI" alt="GitHub contribution graph of GSLAHARI" loading="lazy" onerror="this.closest('.gh-chart').remove()">
+    <p>GitHub contributions — <a href="https://github.com/GSLAHARI" target="_blank" rel="noopener">@GSLAHARI</a></p>
+  </div>
 </section>
 
 <!-- ═══════════════════════════════════════
@@ -996,6 +1078,7 @@
     </p>
     <p class="contact-email reveal">
       📧&nbsp;<a href="mailto:lahari.gandla@gmail.com">lahari.gandla@gmail.com</a>
+      <button id="copy-email">Copy</button>
     </p>
     <div class="contact-links reveal">
       <a href="mailto:lahari.gandla@gmail.com" class="btn btn-primary">
@@ -1194,13 +1277,31 @@
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-links a');
 
+  const progressBar = document.getElementById('progress');
+  const toTop = document.getElementById('to-top');
+
   function onScroll() {
     navbar.classList.toggle('scrolled', window.scrollY > 20);
+    progressBar.style.width = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100) + '%';
+    toTop.classList.toggle('show', window.scrollY > 600);
     let current = '';
     sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
     navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ═══════════════════════════════════════
+     COPY EMAIL
+  ═══════════════════════════════════════ */
+  const copyBtn = document.getElementById('copy-email');
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText('lahari.gandla@gmail.com').then(() => {
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1600);
+    });
+  });
 
   /* ═══════════════════════════════════════
      MOBILE MENU

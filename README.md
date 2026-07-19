@@ -19,12 +19,18 @@ Personal portfolio for G S Lahari — IT Analyst, Agentic AI & SAP EWM specialis
 
 Single-file HTML/CSS/JS — no build step, no dependencies.
 
-- Custom animated cursor with trailing ring
+- Custom animated cursor with trailing ring (native cursor on touch devices)
 - Mouse spotlight radial gradient
 - Floating particle canvas (hero section)
+- Terminal-style `whoami` card in hero
+- "Open to Work" pulse badge
+- Scroll progress bar & back-to-top button
+- GitHub contribution chart
+- Copy-email button
 - Scroll-reveal & stagger animations
 - Typewriter hero tagline
 - Count-up stats
+- Resume downloads as `GS_Lahari_Resume.pdf`
 - Responsive with hamburger mobile menu
 
 ## Deploy
